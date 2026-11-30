@@ -1,0 +1,14 @@
+{
+  "name": "desibrawl",
+  "version": "1.0.0",
+  "description": "Web-based 2D multiplayer platform fighter inspired by Brawlhalla",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
