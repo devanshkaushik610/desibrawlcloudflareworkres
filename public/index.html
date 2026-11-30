@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESIBRAWL // Platform Fighter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-FX">
+    <div class="bg-sky"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Main Menu / Lobby View -->
+    <section id="menu-screen" class="menu-screen">
+      <div class="menu-panel">
+        <header class="brand-header">
+          <div class="brand-left">
+            <div class="brand-title-line">
+              <div class="brand-emblem" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <defs>
+                    <linearGradient id="dbCrest" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#f97316"/>
+                      <stop offset="50%" stop-color="#facc15"/>
+                      <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="20,2 37,11 33,31 20,38 7,31 3,11" fill="rgba(15,23,42,0.9)" stroke="url(#dbCrest)" stroke-width="2.4"/>
+                  <path d="M22 7L12 22h8l-2 11 10-15h-8l2-11z" fill="url(#dbCrest)"/>
+                </svg>
+              </div>
+              <div class="brand-wordmark-wrap">
+                <div class="brand-wordmark-row">
+                  <h1 class="brand-wordmark"><span class="brand-desi">DESI</span><span class="brand-brawl">BRAWL</span></h1>
+                  <span class="brand-tag">6-PLAYER ARENA</span>
+                </div>
+                <div class="brand-accent-bar"></div>
+              </div>
+            </div>
+            <p class="brand-sub">Grab arena weapons, charge your per-life ability, and launch rivals off the edge.</p>
+          </div>
+          <div class="brand-actions">
+            <button id="open-arsenal-btn" class="arsenal-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
+              <span>Arsenal &amp; Abilities</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="menu-workspace">
+          <!-- Left Column: Fighter Spotlight + 10-Fighter Roster -->
+          <aside id="shared-legend-picker" class="roster-column">
+            <div class="hero-spotlight" id="hero-spotlight">
+              <div class="hero-canvas-wrap">
+                <canvas id="hero-preview-canvas" width="128" height="128"></canvas>
+              </div>
+              <div class="hero-info">
+                <div class="hero-name-row">
+                  <h2 id="hero-legend-name">GOKU</h2>
+                  <span id="hero-legend-title" class="hero-role-pill">Saiyan Warrior</span>
+                </div>
+                <p id="selected-legend-lore" class="legend-lore"></p>
+                <div id="hero-stat-bars" class="hero-stat-bars"></div>
+                <div class="hero-special-box">
+                  <div class="hero-special-head">
+                    <span class="special-tag" id="hero-special-req">80 DMG / LIFE</span>
+                    <strong id="hero-special-name">KAMEHAMEHA</strong>
+                    <span class="special-key-pill"><kbd>I</kbd> / <kbd>F</kbd></span>
+                  </div>
+                  <p id="hero-special-desc" class="hero-special-desc"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <span class="mini-label">FIGHTERS (10)</span>
+              <span class="mini-hint">Select fighter</span>
+            </div>
+            <div id="legend-card-grid" class="legend-card-grid"></div>
+          </aside>
+
+          <!-- Right Column: Game Modes & Match Setup -->
+          <div class="setup-column">
+            <nav class="mode-tabs" role="tablist">
+              <button class="mode-tab active" data-mode="online" type="button">
+                <span class="tab-title">Online Room</span>
+                <span class="tab-sub">2–6 Players</span>
+              </button>
+              <button class="mode-tab" data-mode="local2p" type="button">
+                <span class="tab-title">Local 2-Player</span>
+                <span class="tab-sub">Shared Keyboard</span>
+              </button>
+              <button class="mode-tab" data-mode="bot" type="button">
+                <span class="tab-title">Solo vs AI</span>
+                <span class="tab-sub">Practice Skirmish</span>
+              </button>
+            </nav>
+
+            <!-- Online Panel -->
+            <div id="tab-online" class="tab-body active">
+              <div id="online-entry" class="online-entry">
+                <div class="name-bar">
+                  <label>
+                    <span>CALLSIGN</span>
+                    <input id="online-name" type="text" maxlength="14" value="Striker" placeholder="Enter callsign" />
+                  </label>
+                </div>
+
+                <div class="online-actions">
+                  <div class="action-box highlight-box">
+                    <div>
+                      <h3>HOST ROOM</h3>
+                      <p>Open a 6-player arena lobby, pick stage &amp; hearts, or add AI bots.</p>
+                    </div>
+                    <button id="create-room-btn" class="primary-btn" type="button">CREATE ROOM</button>
+                  </div>
+                  <div class="action-box">
+                    <div>
+                      <h3>JOIN ROOM</h3>
+                      <p>Enter a 4-character room code from a friend to join their lobby.</p>
+                    </div>
+                    <div class="join-row">
+                      <input id="join-code-input" type="text" maxlength="4" placeholder="CODE" />
+                      <button id="join-room-btn" class="secondary-btn" type="button">JOIN</button>
+                    </div>
+                  </div>
+                </div>
+                <p id="online-error" class="error-msg hidden"></p>
+              </div>
+
+              <!-- Active Online Lobby -->
+              <div id="online-lobby" class="online-lobby hidden">
+                <div class="lobby-top">
+                  <div>
+                    <span class="mini-label">ROOM CODE</span>
+                    <div class="room-code-pill">
+                      <strong id="lobby-room-code">----</strong>
+                      <button id="copy-code-btn" type="button">COPY</button>
+                    </div>
+                  </div>
+                  <div class="lobby-controls">
+                    <label>
+                      <span>STAGE</span>
+                      <select id="lobby-stage"></select>
+                    </label>
+                    <label>
+                      <span>HEARTS</span>
+                      <select id="lobby-stocks">
+                        <option value="2">2 Hearts</option>
+                        <option value="3" selected>3 Hearts</option>
+                        <option value="4">4 Hearts</option>
+                        <option value="5">5 Hearts</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="lobby-roster" class="lobby-roster"></div>
+
+                <div class="lobby-footer">
+                  <div id="host-bot-controls" class="bot-controls hidden">
+                    <button id="add-bot-btn" class="secondary-btn" type="button">+ ADD BOT</button>
+                    <button id="remove-bot-btn" class="secondary-btn" type="button">- REMOVE BOT</button>
+                  </div>
+                  <div class="lobby-cta">
+                    <button id="leave-room-btn" class="ghost-btn" type="button">LEAVE</button>
+                    <button id="start-online-btn" class="primary-btn hidden" type="button">START MATCH</button>
+                    <span id="waiting-host-msg" class="waiting-msg hidden">Waiting for host to start...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local 2P Panel -->
+            <div id="tab-local2p" class="tab-body">
+              <div class="match-setup-grid">
+                <div class="setup-card p1-card">
+                  <div class="setup-head">
+                    <h3>PLAYER 1</h3>
+                    <span class="key-badge">WASD + J K I L U</span>
+                  </div>
+                  <label>
+                    <span>NAME</span>
+                    <input id="p1-name" type="text" maxlength="12" value="Player 1" />
+                  </label>
+                  <label>
+                    <span>FIGHTER</span>
+                    <select id="p1-legend"></select>
+                  </label>
+                </div>
+                <div class="setup-card p2-card">
+                  <div class="setup-head">
+                    <h3>PLAYER 2</h3>
+                    <span class="key-badge">Arrows + , . ' / ;</span>
+                  </div>
+                  <label>
+                    <span>NAME</span>
+                    <input id="p2-name" type="text" maxlength="12" value="Player 2" />
+                  </label>
+                  <label>
+                    <span>FIGHTER</span>
+                    <select id="p2-legend"></select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="stage-picker-wrap">
+                <span class="mini-label">STAGE</span>
+                <div id="local-stage-cards" class="stage-cards"></div>
+              </div>
+
+              <div class="shared-options">
+                <label>
+                  <span>HEARTS</span>
+                  <select id="local-stocks">
+                    <option value="2">2 Hearts</option>
+                    <option value="3" selected>3 Hearts</option>
+                    <option value="4">4 Hearts</option>
+                    <option value="5">5 Hearts</option>
+                  </select>
+                </label>
+                <button id="start-local-btn" class="primary-btn" type="button">START LOCAL 2P</button>
+              </div>
+            </div>
+
+            <!-- Solo vs Bot Panel -->
+            <div id="tab-bot" class="tab-body">
+              <div class="stage-picker-wrap">
+                <span class="mini-label">STAGE</span>
+                <div id="bot-stage-cards" class="stage-cards"></div>
+              </div>
+
+              <div class="shared-options">
+                <label>
+                  <span>OPPONENTS</span>
+                  <select id="bot-count">
+                    <option value="1" selected>1v1 Duel (1 Bot)</option>
+                    <option value="2">3-Way Brawl (2 Bots)</option>
+                    <option value="3">4-Way Chaos (3 Bots)</option>
+                    <option value="4">5-Fighter Rumble (4 Bots)</option>
+                    <option value="5">6-Fighter Mayhem (5 Bots)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>HEARTS</span>
+                  <select id="bot-stocks">
+                    <option value="2">2 Hearts</option>
+                    <option value="3" selected>3 Hearts</option>
+                    <option value="4">4 Hearts</option>
+                    <option value="5">5 Hearts</option>
+                  </select>
+                </label>
+                <button id="start-bot-btn" class="primary-btn" type="button">START SKIRMISH</button>
+              </div>
+            </div>
+
+            <div class="controls-legend-bar">
+              <span><kbd>WASD</kbd>/<kbd>Space</kbd> Move &amp; Jump</span>
+              <span><kbd>J</kbd> Light</span>
+              <span><kbd>K</kbd> Heavy</span>
+              <span><kbd>I</kbd>/<kbd>F</kbd> Ability</span>
+              <span><kbd>L</kbd> Dodge</span>
+              <span><kbd>U</kbd> Grab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weapons & Abilities Modal -->
+    <div id="arsenal-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="brand-badge">COMBAT GUIDE</span>
+            <h2>WEAPONS, COMBOS &amp; CHARACTER ABILITIES</h2>
+          </div>
+          <button id="close-arsenal-btn" class="icon-btn" type="button">✕</button>
+        </div>
+        <p class="modal-tip">Fight with weapons to deal the required damage in your current life and unlock your character's ability once per heart! Light attacks cancel on hit into <strong>Light</strong>, <strong>Heavy</strong>, or an unlocked <strong>Ability (<kbd>I</kbd>/<kbd>F</kbd>)</strong>.</p>
+        <div id="arsenal-grid" class="arsenal-grid"></div>
+      </div>
+    </div>
+
+    <!-- Arena Game Screen -->
+    <section id="arena-screen" class="arena-screen hidden">
+      <header class="arena-hud">
+        <div id="fighter-hud-cards" class="fighter-hud-cards"></div>
+        <div class="arena-meta">
+          <span id="hud-ping-badge" class="ping-pill hidden">PING --ms</span>
+          <span id="hud-stage-badge" class="stage-pill">Emerald Meadow</span>
+          <button id="pause-btn" class="icon-btn" type="button" title="Pause / Controls (P / Esc)">⏸</button>
+          <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound (M)">🔊</button>
+          <button id="exit-match-btn" class="icon-btn" type="button" title="Exit to Menu">✕</button>
+        </div>
+      </header>
+
+      <main class="canvas-stage">
+        <canvas id="arena-canvas"></canvas>
+
+        <!-- Pause / Quick Move Reference Overlay -->
+        <div id="pause-overlay" class="results-overlay hidden">
+          <div class="results-card compact-modal">
+            <p class="brand-badge">PAUSED</p>
+            <h2>MATCH PAUSED</h2>
+            <p class="modal-tip">Deal the required damage in one life to unlock your Ability (<kbd>I</kbd>/<kbd>F</kbd>), usable once per heart.</p>
+            <div class="results-actions">
+              <button id="resume-btn" class="primary-btn" type="button">RESUME</button>
+              <button id="pause-exit-btn" class="secondary-btn" type="button">EXIT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Match Result Overlay -->
+        <div id="results-overlay" class="results-overlay hidden">
+          <div class="results-card results-podium-card">
+            <div class="results-top-pill">MATCH RESULT</div>
+            <div id="winner-showcase" class="winner-showcase">
+              <div class="winner-face-wrap">
+                <canvas id="winner-face-canvas" width="96" height="96"></canvas>
+                <span class="winner-crown-tag">1ST</span>
+              </div>
+              <div class="winner-meta">
+                <h2 id="winner-headline">GOKU WINS!</h2>
+                <p id="winner-subline" class="winner-subline">Saiyan Warrior • 3 KOs • 140 DMG</p>
+              </div>
+            </div>
+            <div id="results-table" class="results-table"></div>
+            <div class="results-actions">
+              <button id="rematch-btn" class="primary-btn" type="button">REMATCH</button>
+              <button id="back-menu-btn" class="secondary-btn" type="button">MENU</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="controls-strip" id="controls-strip"></footer>
+    </section>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="audio.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
